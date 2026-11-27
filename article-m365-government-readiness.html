@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five things to check in your Microsoft 365 tenant before you bid on government work — Greater Sum Group</title>
+<meta name="description" content="A plain-language checklist for organizations that want to do business with the federal government: where controlled data lives, identity strength, your compliance baseline, who can reach the data, and how long you keep it.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="navy">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="concept-d.html"><img src="assets/logo-rev.png" alt="Greater Sum Group"></a>
+      <div class="nav-links">
+        <a href="concept-d.html">Readiness Check</a>
+        <a href="concept-c.html">Capabilities</a>
+        <a class="btn btn-gold" href="mailto:info@greatersumgroup.com?subject=Readiness%20check">Get the check</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<article class="section">
+  <div class="wrap article">
+    <p class="eyebrow">Microsoft 365 &amp; Compliance</p>
+    <h1 style="font-size:clamp(1.9rem,4vw,2.7rem)">Five things to check in your Microsoft 365 tenant before you bid on government work</h1>
+    <p class="note" style="font-style:normal;color:#7d8798">By Michael Robinson, Chief Technology Officer · Greater Sum Group</p>
+    <hr class="rule" style="margin-top:22px">
+
+    <p class="lead">Every week somebody asks me a version of the same question: <em>we want to do business
+    with the government, are we allowed to?</em> Usually the real question underneath is whether the data
+    they already hold is sitting somewhere it should not be.</p>
+
+    <p>You do not need a consultant to start answering that. Five checks will tell you most of what an
+    assessor is going to ask, and you can run all of them yourself. Here they are, in the order I look at
+    them.</p>
+
+    <h2>1. Find out where your controlled data actually lives</h2>
+    <p>Controlled Unclassified Information and export-controlled technical data have rules about where they
+    may be stored and who may see them. The problem is almost never that an organization decided to ignore
+    those rules. It is that nobody knew the data was there.</p>
+    <p>I have watched a team discover export-controlled drawings in a commercial tenant during a migration
+    — attached to an email thread, in a SharePoint site created for a project that closed two years
+    earlier. Nobody put it there deliberately. It arrived with an acquisition.</p>
+    <div class="callout">
+      <p><strong>How to check:</strong> run a content search across Exchange Online, SharePoint and OneDrive
+      for the terms your industry actually uses — part numbers, program names, "ITAR", "export
+      controlled", "CUI". If you get hits in a commercial tenant, you have found your first finding, and
+      it is the one that matters most.</p>
+    </div>
+
+    <h2>2. Decide whether your identity controls would survive a look</h2>
+    <p>Identity is where most assessments either pass quickly or stall. The questions are not exotic: is
+    multi-factor authentication actually enforced, or merely available? Is legacy authentication — which
+    bypasses it entirely — still switched on? How many standing global administrators are there, and does
+    anybody review that list?</p>
+    <p>"We have MFA" and "MFA is enforced for every account with no legacy bypass" are different claims.
+    Only the second one survives scrutiny.</p>
+    <div class="callout">
+      <p><strong>How to check:</strong> in Entra ID, look at your Conditional Access policies and confirm
+      which are actually in <em>enabled</em> state rather than report-only. Then count the accounts holding
+      Global Administrator. If the number surprises you, that is the finding.</p>
+    </div>
+
+    <h2>3. Read the compliance baseline you are already paying for</h2>
+    <p>This is the one that genuinely surprises people. Microsoft Purview includes Compliance Manager,
+    which scores your tenant against a security and compliance baseline and lists the specific improvement
+    actions behind the score — many of them mapped to the control families an assessor will reference.</p>
+    <p>Most organizations have never opened it. They are sitting at a default score, which looks alarming
+    precisely because it reflects out-of-the-box settings rather than anything they chose. The gap between
+    that number and a defensible posture is usually a list of configuration changes, not a purchase.</p>
+    <div class="callout">
+      <p><strong>How to check:</strong> open the Microsoft Purview portal and go to Compliance Manager.
+      Look at your score, then look at the improvement actions sorted by points. You will recognize your
+      own environment in the top ten.</p>
+    </div>
+
+    <h2>4. Work out who can reach the data — including the people you forgot about</h2>
+    <p>Access is where good intentions go quietly wrong. Guest accounts from a project that ended. A
+    managed service provider with standing administrative rights. Offshore administrators or developers
+    with access to a SharePoint site that now holds controlled material.</p>
+    <p>That last one has teeth. Where the data is export-controlled, access by a foreign person can itself
+    be the violation — no exfiltration required, no breach, nothing stolen. Access alone is the problem.</p>
+    <div class="callout">
+      <p><strong>How to check:</strong> list your guest accounts and when each last signed in. List every
+      account with an administrative role. Then ask, for each one, whether that person would be permitted
+      to read the data you found in step one.</p>
+    </div>
+
+    <h2>5. Check how long you are keeping things</h2>
+    <p>Retention is the quiet one, and it cuts both ways. Keeping records for less time than a contract
+    requires is a compliance failure. Keeping them far longer than required is a liability — because
+    everything you still hold is discoverable, and the cost of producing it in litigation is real.</p>
+    <p>If your obligation is seven years and you are sitting on eleven, those extra four years are pure
+    downside.</p>
+    <div class="callout">
+      <p><strong>How to check:</strong> in Purview, review your retention policies and labels against what
+      your contracts and regulators actually require. Where there is no policy at all, the honest answer is
+      that you are keeping everything forever.</p>
+    </div>
+
+    <h2>What to do with the answers</h2>
+    <p>Run these five and you will have a credible picture of where you stand — enough to answer a prime
+    contractor's security questionnaire honestly, and enough to know whether the gap is a weekend of
+    configuration or a genuine programme of work.</p>
+    <p>Most of what turns up is fixable with settings you already own. The expensive outcome is not finding
+    problems. It is finding them during an assessment, or after an incident, when somebody else sets the
+    timetable.</p>
+
+    <div class="callout" style="border-left-color:var(--navy)">
+      <p><strong>Want the automated version?</strong> We run these checks and a good many more against your
+      tenant read-only, and return a scored report in plain language. It costs nothing, nothing is changed,
+      and you revoke our access when it is done.</p>
+      <p style="margin-top:14px"><a class="btn btn-navy" href="mailto:info@greatersumgroup.com?subject=Readiness%20check">Request the readiness check</a></p>
+    </div>
+
+    <p class="note">Michael Robinson is Chief Technology Officer of Greater Sum Group and has spent the
+    last fifteen years delivering Microsoft 365 migrations and compliance programmes across commercial,
+    GCC and GCC High environments.</p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-rev.png" alt="Greater Sum Group">
+    <p>Greater Sum Group, LLC · Atlanta, Georgia · <a href="mailto:info@greatersumgroup.com">info@greatersumgroup.com</a></p>
+    <p class="note" style="color:#8295b0">Draft content for internal review.</p>
+  </div>
+</footer>
+
+</body>
+</html>
