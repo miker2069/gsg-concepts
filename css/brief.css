@@ -1,0 +1,169 @@
+/* GovReady Brief — Greater Sum Group
+   Palette sampled from the logo artwork (see branding/BRANDING.md). */
+
+:root{
+  --navy:#012C62;
+  --navy-deep:#01193a;
+  --navy-mid:#0a3f7a;
+  --gold:#C69F33;
+  --gold-dk:#8a6a16;
+  --gold-tint:#f7f2e6;
+  --ink:#1d2433;
+  --body:#3c4759;
+  --body-rev:#c3cde0;
+  --bg:#ffffff;
+  --bg-warm:#f7f5f0;
+  --line:#dcd7cb;
+  --line-soft:#ece8e0;
+  --red:#8c2f2f;
+  --maxw:860px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg-warm);color:var(--body);
+  font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:Archivo,"Segoe UI",system-ui,sans-serif;color:var(--navy);
+  line-height:1.18;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+a{color:var(--navy-mid)}
+a:hover{color:var(--gold-dk)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- sample banner ---------- */
+.sample-bar{
+  background:var(--red);color:#fff;font-family:Archivo,sans-serif;font-weight:700;
+  font-size:.8rem;letter-spacing:.06em;text-align:center;padding:10px 18px;
+}
+.sample-bar span{font-weight:500;letter-spacing:0;opacity:.92}
+
+/* ---------- masthead ---------- */
+.masthead{background:var(--navy-deep);color:#fff;padding:34px 0 30px;
+  border-bottom:5px solid var(--gold)}
+.masthead img{height:40px;display:block;margin-bottom:26px}
+.masthead h1{color:#fff;font-size:clamp(2rem,5.5vw,3.1rem);margin:0 0 .18em;letter-spacing:-.02em}
+.masthead .kicker{font-family:Archivo,sans-serif;font-weight:700;font-size:.72rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 .9rem}
+.masthead .tagline{color:var(--body-rev);font-size:1.02rem;margin:0 0 20px;max-width:46em}
+.issue-line{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.17);font-size:.86rem;color:var(--body-rev)}
+.issue-line b{color:#fff;font-weight:600}
+
+/* ---------- paper ---------- */
+.paper{background:var(--bg);border:1px solid var(--line);border-top:none;
+  padding:clamp(28px,5vw,56px) 0 10px}
+.paper .wrap{max-width:var(--maxw)}
+.sheet{max-width:var(--maxw);margin:0 auto}
+
+.eyebrow{font-family:Archivo,sans-serif;font-weight:700;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dk);margin:0 0 .7rem}
+
+h2.sec{font-size:1.52rem;margin:52px 0 .6em;padding-bottom:.35em;
+  border-bottom:2px solid var(--line-soft)}
+h2.sec:first-of-type{margin-top:0}
+
+/* ---------- top three ---------- */
+.top3{list-style:none;counter-reset:t;margin:0;padding:0}
+.top3 li{counter-increment:t;position:relative;padding:0 0 0 52px;margin:0 0 20px}
+.top3 li::before{content:counter(t);position:absolute;left:0;top:-2px;
+  width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+  font-family:Archivo,sans-serif;font-weight:700;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center}
+.top3 b{color:var(--navy);font-weight:700}
+
+/* ---------- items ---------- */
+.item{margin:0 0 42px;padding:0 0 4px}
+.item h3{font-size:1.2rem;margin-bottom:.45em}
+.item h3 .num{color:var(--gold-dk);font-weight:800;margin-right:.45em}
+.tag{display:inline-block;font-family:Archivo,sans-serif;font-weight:700;
+  font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;
+  padding:4px 9px;border-radius:3px;margin:0 6px 8px 0;vertical-align:middle}
+.tag.exploited{background:#7d1f1f;color:#fff}
+.tag.ai{background:var(--navy);color:#fff}
+.tag.standard{background:var(--gold-tint);color:var(--gold-dk);border:1px solid #e3d7b8}
+.tag.statelocal{background:#1f4e87;color:#fff}
+
+.limits{background:var(--bg-warm);border-left:3px solid var(--line);
+  padding:14px 18px;margin:16px 0;font-size:.95rem}
+.limits b{font-family:Archivo,sans-serif;color:var(--navy);
+  font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  display:block;margin-bottom:.35em}
+
+.takeaway{margin:16px 0}
+.takeaway b{font-family:Archivo,sans-serif;color:var(--navy);
+  font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  display:block;margin-bottom:.35em}
+
+/* the differentiator */
+.compliance{border:1px solid #e3d7b8;background:var(--gold-tint);
+  border-radius:6px;padding:14px 18px;margin:16px 0 0;font-size:.95rem}
+.compliance b{font-family:Archivo,sans-serif;color:var(--gold-dk);
+  font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  display:block;margin-bottom:.4em}
+.compliance code{background:#fff;border:1px solid #e3d7b8;border-radius:3px;
+  padding:1px 6px;font-size:.86em;color:var(--navy);font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* small shop box */
+.smallshop{border:2px solid var(--navy);border-radius:6px;padding:18px 20px;margin:20px 0 0;
+  background:#fbfcfe}
+.smallshop b{font-family:Archivo,sans-serif;color:var(--navy);display:block;
+  font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.45em}
+.smallshop p:last-child{margin-bottom:0}
+
+/* ---------- action list ---------- */
+.actions{list-style:none;margin:0;padding:0}
+.actions li{position:relative;padding:0 0 0 30px;margin:0 0 12px}
+.actions li::before{content:"";position:absolute;left:0;top:.52em;width:12px;height:12px;
+  border:2px solid var(--gold);border-radius:2px}
+
+/* ---------- signup ---------- */
+.signup{background:var(--navy);color:#fff;border-radius:10px;
+  padding:clamp(26px,4vw,40px);margin:54px 0 0}
+.signup h2{color:#fff;font-size:1.5rem;margin-bottom:.4em}
+.signup p{color:var(--body-rev)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0}
+.form-grid .full{grid-column:1/-1}
+.signup label{display:block;font-family:Archivo,sans-serif;font-weight:600;
+  font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 6px}
+.signup input,.signup select{width:100%;padding:11px 13px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);
+  color:#fff;font-family:inherit;font-size:.98rem}
+.signup input::placeholder{color:rgba(255,255,255,.45)}
+.signup select option{color:#1d2433}
+.btn{display:inline-block;background:var(--gold);color:#17202e;border:none;
+  font-family:Archivo,sans-serif;font-weight:700;font-size:.95rem;
+  padding:13px 30px;border-radius:6px;cursor:pointer;margin-top:4px}
+.btn:hover{background:#d8b24a}
+.consent{font-size:.84rem;color:var(--body-rev);margin:16px 0 0}
+.inert{display:block;margin-top:14px;font-size:.8rem;color:#ffd98a;
+  border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+
+/* ---------- sources ---------- */
+.sources{font-size:.88rem;line-height:1.5}
+.sources li{margin:0 0 10px;word-break:break-word}
+.note{background:var(--bg-warm);border:1px solid var(--line);border-radius:6px;
+  padding:16px 20px;margin:28px 0 0;font-size:.92rem}
+.note b{font-family:Archivo,sans-serif;color:var(--navy);
+  font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  display:block;margin-bottom:.35em}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy-deep);color:var(--body-rev);padding:40px 0 48px;
+  font-size:.88rem;margin-top:0}
+footer img{height:30px;margin-bottom:16px}
+footer a{color:#fff}
+.addr{font-size:.82rem;opacity:.75;margin-top:14px;line-height:1.5}
+
+@media(max-width:620px){
+  .form-grid{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+@media print{
+  .sample-bar,.signup{display:none}
+  body{background:#fff}
+}

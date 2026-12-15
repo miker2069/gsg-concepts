@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GovReady Brief — Issue 01 sample | Greater Sum Group</title>
+<meta name="description" content="A weekly security and compliance brief for public-sector IT teams and the contractors who sell to them. Sample issue for internal review.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/brief.css">
+</head>
+<body>
+
+<div class="sample-bar">
+  SAMPLE — NOT PUBLISHED &nbsp;·&nbsp;
+  <span>Format demonstration for GSG partner review. Signup form is not wired up. Verify every citation before any issue goes out under the GSG name.</span>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <img src="assets/logo-rev.png" alt="Greater Sum Group">
+    <p class="kicker">Weekly Security &amp; Compliance Brief</p>
+    <h1>GovReady Brief</h1>
+    <p class="tagline">What this week's threats do to your compliance posture — written for public-sector IT teams and the contractors who sell to them.</p>
+    <div class="issue-line">
+      <div><b>Issue</b> Vol. 1, No. 1 (sample)</div>
+      <div><b>Period covered</b> December 5–15, 2026</div>
+      <div><b>Briefing date</b> December 15, 2026</div>
+      <div><b>Prepared by</b> Greater Sum Group, LLC</div>
+    </div>
+  </div>
+</header>
+
+<main class="paper">
+<div class="wrap"><div class="sheet">
+
+<h2 class="sec">Executive briefing</h2>
+
+<p>This was the week the theory stopped being theoretical. An autonomous AI attack framework
+compromised more than eighty U.S. government web servers in under thirteen hours, using a Microsoft
+IIS flaw that had been patched days earlier. In parallel, a coordinated wave against state
+unemployment systems took portals offline in at least seventeen states and pushed one governor to
+declare a state of emergency.</p>
+
+<p>Both events point at the same gap, and it is not a technology gap. It is the distance between the
+day a patch is published and the day an under-resourced public-sector team actually deploys it. That
+window used to be measured in weeks. An automated adversary just measured it in hours.</p>
+
+<p>Underneath the incidents, the compliance picture moved too: a December Microsoft release so large
+that reputable outlets cannot agree on how many vulnerabilities it contained, an Exchange zero-day
+with no permanent fix, a White House memo putting a ninety-day clock on legacy systems, and
+continuing confusion over whether CMMC Phase 2 is suspended.</p>
+
+<h2 class="sec">Three items most worth acting on</h2>
+
+<ol class="top3">
+  <li><b>Rotate your Azure API Management credentials.</b> Microsoft fixed the platform on November 19.
+  That did not invalidate anything exposed before then. If you have not rotated, you are still exposed,
+  and no patch report will tell you so.</li>
+  <li><b>Confirm the December IIS and .NET update actually deployed</b> — not that the ticket closed.
+  The same flaw was weaponized by an automated agent within a day of disclosure.</li>
+  <li><b>Verify Exchange emergency mitigation is applied and holding.</b> There is still no permanent
+  update for the spoofing vulnerability, and CISA set a federal deadline of December 10.</li>
+</ol>
+
+<h2 class="sec">This week in detail</h2>
+
+<!-- 1 -->
+<div class="item">
+  <span class="tag ai">AI-enabled</span><span class="tag exploited">Exploited in the wild</span>
+  <h3><span class="num">1.</span>An autonomous agent backdoored 80+ government servers in under 13 hours</h3>
+
+  <p>Security firms SOCRadar and InfraWatch report that an open-source autonomous hacking framework,
+  referred to as Artex, was used against U.S. government web servers through a Microsoft IIS
+  vulnerability — <b>CVE-2026-142748</b>, being called NemesIIS. Reporting indicates webshells were
+  deployed on roughly 80 to 81 government servers in under thirteen hours, with InfraWatch stating the
+  agent executed at least 928 individual tasks across that window: exploitation, webshell deployment,
+  and searching for encryption keys, credentials and access tokens. Microsoft published the fix on
+  December 8. CISA updated its alert on December 14. Reuters' review of the underlying data reportedly
+  points to NASA, the National Park Service and the Department of Energy among those affected.</p>
+
+  <div class="limits"><b>Evidence strength and limits</b>
+  The underlying telemetry comes from named security vendors who shared findings with CISA, and the
+  CVE and patch date are vendor-confirmed. Much of the wider coverage, however, is aggregator
+  material repeating the same two reports — the figures vary between 80 and 81 systems and the list of
+  affected agencies is not consistent across outlets. Attribution to a Chinese-speaking actor is
+  InfraWatch's assessment and is not independently established. Reports also conflict on whether
+  military systems were targeted successfully. Treat the <em>scale and speed</em> as the reliable
+  finding and the attribution as unsettled.</div>
+
+  <div class="takeaway"><b>Practical takeaway</b>
+  Inventory every internet-facing IIS and ASP.NET host, including the ones running inside appliances
+  and vendor products you did not install yourself. Confirm the December update is <em>deployed and
+  rebooted</em>, not merely approved. Then hunt rather than assume: look for webshells in web
+  directories, unexpected child processes under the IIS worker process, and outbound connections from
+  web servers that have no business initiating them. Preserve IIS logs, process trees and the web
+  content directories before you clean anything.</div>
+
+  <div class="compliance"><b>Compliance impact</b>
+  Flaw remediation timeliness — <code>NIST SP 800-171 r2 3.14.1</code>, <code>3.11.3</code> ·
+  <code>CMMC L2 SI.L2-3.14.1</code>, <code>RA.L2-3.11.3</code> · <code>CSF 2.0 ID.RA / PR.PS</code>.
+  If you are assessed, "we patched it eventually" is not the control; the control is a defined,
+  evidenced remediation timeline. An agent that weaponizes a patch within a day makes your documented
+  patch window the thing that gets measured. In Microsoft Purview Compliance Manager, this is the
+  vulnerability-management improvement action group.</div>
+
+  <div class="smallshop"><b>If you are a three-person shop</b>
+  <p>You are not going to build a threat-hunting program this week. Do these three things instead:
+  confirm the December update is physically on every web server you own, check whether any of them
+  can reach the internet outbound when they do not need to, and write down the date you finished.
+  That last step is the one that counts in an assessment, and it is free.</p></div>
+</div>
+
+<!-- 2 -->
+<div class="item">
+  <span class="tag statelocal">State &amp; local</span>
+  <h3><span class="num">2.</span>Unemployment systems down in 17+ states; Maryland declares a state of emergency</h3>
+
+  <p>Maryland took BEACON, its unemployment insurance portal, offline on December 8, and its governor
+  declared a state of emergency. Coverage indicates the campaign has touched at least seventeen
+  states, with systems still down in Kansas, Maryland, Missouri and Texas as of December 12. In South
+  Carolina, the Associated Press reports that full names, partial Social Security numbers and wage
+  information for roughly 2,400 people in the unemployment insurance tax system were accessed.</p>
+
+  <div class="limits"><b>Evidence strength and limits</b>
+  State emergency declarations and portal outages are matters of public record and are solid. The
+  "seventeen or more states" figure comes from press aggregation rather than a single authoritative
+  source, and no agency has published a common root cause — so whether these incidents share one
+  entry vector or simply share a sector is not established. A separate Sophos figure circulating this
+  week, that state and local government pay ransoms in about 72% of cases, appears in these reports
+  as a secondhand citation; we have not verified it against the original Sophos report and would not
+  put it in front of a customer yet.</div>
+
+  <div class="takeaway"><b>Practical takeaway</b>
+  Benefits, licensing and tax portals share a profile: public-facing, authenticated, holding PII, and
+  frequently built on a platform somebody else maintains. Confirm you know who patches each one and
+  on what cycle — the answer is often a vendor nobody has called this year. Make sure your incident
+  plan covers an outage you must announce to the public, not just one you must fix.</div>
+
+  <div class="compliance"><b>Compliance impact</b>
+  Incident handling and reporting — <code>NIST SP 800-171 r2 3.6.1</code>, <code>3.6.2</code> ·
+  <code>CMMC L2 IR.L2-3.6.1</code> · <code>CSF 2.0 RS.MA / RC.RP</code>. For state agencies the
+  binding question is usually your own breach-notification statute and any federal program
+  requirements attached to the funding that runs the system. Privacy obligations around the PII in a
+  benefits system should map to <code>NIST Privacy Framework 1.1</code> alongside CSF 2.0 — that
+  alignment is the point of the 1.1 revision.</div>
+</div>
+
+<!-- 3 -->
+<div class="item">
+  <span class="tag exploited">Exploited in the wild</span>
+  <h3><span class="num">3.</span>Azure API Management: the platform is fixed, your credentials are not</h3>
+
+  <p><b>CVE-2026-139934</b> affects Azure API Management Classic tiers. Microsoft remediated the
+  platform issue on November 19 and stated plainly that remediation does <em>not</em> invalidate
+  credentials that may have been exposed beforehand. Affected customers were notified through Azure
+  Service Health. CISA set a remediation deadline of December 7 for federal civilian agencies.</p>
+
+  <div class="limits"><b>Evidence strength and limits</b>
+  Microsoft marks the issue as exploited and provided customer-specific exposure data, which makes
+  the exploitation assessment strong. Public detail is thin, so nobody outside Microsoft can measure
+  the victim count or reconstruct the full attack chain. The absence of a public victim list is not
+  evidence that there are none.</div>
+
+  <div class="takeaway"><b>Practical takeaway</b>
+  This is the item most likely to be quietly skipped, because the dashboard says resolved. Read the
+  Azure Service Health notice for your own tenant, identify affected APIM instances, and rotate
+  <em>everything</em> that could have been exposed: subscription keys, backend credentials,
+  certificates and tokens. Then review Key Vault, Entra, gateway and backend logs for use both before
+  and after November 19. Platform repair is not incident closure.</div>
+
+  <div class="compliance"><b>Compliance impact</b>
+  Authenticator management and credential protection — <code>NIST SP 800-171 r2 3.5.x</code>,
+  <code>3.13.x</code> · <code>CMMC L2 IA.L2-3.5.x</code> · <code>CSF 2.0 PR.AA</code>. A credential
+  you knew might be exposed and did not rotate is a finding that is difficult to argue with, because
+  the vendor documented the warning and the date. Purview Compliance Manager tracks key rotation and
+  secret-management improvement actions directly.</div>
+</div>
+
+<!-- 4 -->
+<div class="item">
+  <span class="tag exploited">Exploited in the wild</span>
+  <h3><span class="num">4.</span>Exchange zero-day: mitigation only, and a federal deadline that has passed</h3>
+
+  <p><b>CVE-2026-145693</b>, an Exchange Server spoofing vulnerability, was published on December 6
+  and added to CISA's Known Exploited Vulnerabilities catalog the following day. CISA directed federal
+  civilian agencies to mitigate by Thursday December 10 under Binding Operational Directive 26-04.
+  Microsoft's recommended path is the Exchange Emergency Mitigation Service on eligible Subscription
+  Edition systems; reporting indicates the December release did <em>not</em> include a permanent fix.
+  The vulnerability requires user interaction but can cross a security boundary.</p>
+
+  <div class="limits"><b>Evidence strength and limits</b>
+  The CVE, the KEV listing and the federal deadline are matters of public record. Whether exploitation
+  is broad or narrowly targeted is not established in public reporting. Emergency mitigation reduces
+  exposure; it is not a permanent update, and it may not cover unsupported or misconfigured servers —
+  which, in practice, is exactly where on-premises Exchange tends to live.</div>
+
+  <div class="takeaway"><b>Practical takeaway</b>
+  Run the Exchange Health Checker, verify the mitigation actually applied rather than trusting that it
+  was enabled, and set a reminder to deploy the permanent update when it ships. Preserve IIS,
+  Exchange, PowerShell, transport, mailbox-audit and proxy logs now, while they still cover the
+  exposure window. Patch status is not proof that nothing happened.</div>
+
+  <div class="compliance"><b>Compliance impact</b>
+  <code>NIST SP 800-171 r2 3.14.1</code> · <code>CMMC L2 SI.L2-3.14.1</code> ·
+  <code>CSF 2.0 PR.PS / DE.CM</code>. Note the second-order problem: a compensating control that is
+  applied but undocumented does not help you in an assessment. Record what you applied, when, to which
+  servers, and why a permanent fix was unavailable. That record <em>is</em> the control evidence.</div>
+
+  <div class="smallshop"><b>If you are a three-person shop</b>
+  <p>If you still run Exchange on-premises and have been putting off the migration conversation, this
+  is the week to reopen it. Not because the cloud is immune — it is not — but because you are
+  currently carrying a vulnerability with no permanent fix on a server you personally have to babysit.</p></div>
+</div>
+
+<!-- 5 -->
+<div class="item">
+  <span class="tag standard">Patch management</span>
+  <h3><span class="num">5.</span>December's Microsoft release is so large that outlets cannot agree on its size</h3>
+
+  <p>The December 8 release drew published CVE counts of <b>1,329</b> (CyberScoop, SOCRadar),
+  <b>1,336</b> (TrinetriOps) and <b>1,513</b> (Computerworld). Counts of actively exploited flaws range
+  from one to four depending on the outlet, and SecurityWeek takes the contrary position that none of
+  the newly resolved vulnerabilities appears exploited — most likely because it counts only
+  <em>new</em> flaws, excluding the Exchange and Azure issues already known. Windows Narrator
+  (CVE-2026-135312) and Microsoft Entra Connect (CVE-2026-20961) were publicly disclosed before the
+  fix shipped.</p>
+
+  <div class="limits"><b>Evidence strength and limits</b>
+  We are not able to reconcile these totals from public reporting, and we are not going to pretend
+  otherwise. The differences are most likely methodological — whether Azure and Chromium-derived CVEs
+  are counted, how republished advisories are handled — but we have not confirmed that. The only
+  authoritative sources are Microsoft's Security Update Guide and CISA's KEV catalog. Check those
+  before you repeat any number in this section, including ours.</div>
+
+  <div class="takeaway"><b>Practical takeaway</b>
+  The disagreement is itself the lesson: volume-based patch management has stopped working. Prioritize
+  on known exploitation, internet reachability, privilege level and asset criticality instead of CVE
+  count. Measure release-to-deployment time as a metric you actually report, and track reboot
+  completion rather than ticket closure — the gap between those two numbers is where December's
+  incidents happened.</div>
+
+  <div class="compliance"><b>Compliance impact</b>
+  <code>NIST SP 800-171 r2 3.11.2</code>, <code>3.11.3</code>, <code>3.14.1</code> ·
+  <code>CMMC L2 RA.L2-3.11.2</code> · <code>CSF 2.0 ID.RA</code>. An assessor will ask for your
+  risk-based prioritization method in writing. If the honest answer is "we install whatever Windows
+  Update offers," that is a documentation gap you can close this month for the cost of one page.</div>
+</div>
+
+<!-- 6 -->
+<div class="item">
+  <span class="tag ai">AI-enabled</span>
+  <h3><span class="num">6.</span>White House memo puts a 90-day clock on unpatchable legacy systems</h3>
+
+  <p>Federal News Network reports that a presidential memorandum dated December 11 directs CISA to
+  work with White House officials and other federal agencies on a plan for replacing or hardening
+  legacy systems that cannot be patched, due within 90 days. The memo also directs agencies to use
+  AI-enabled defenses where possible.</p>
+
+  <div class="limits"><b>Evidence strength and limits</b>
+  This is single-outlet reporting on a policy document; we have not reviewed the memorandum text
+  itself. A 90-day planning deadline produces a plan, not a remediation. Read the directive before
+  building anything around it, and note that "use AI-enabled defenses" is an instruction without a
+  procurement vehicle or a control framework attached — which is precisely the gap agencies will be
+  asking vendors to fill.</div>
+
+  <div class="takeaway"><b>Practical takeaway</b>
+  If you sell to federal agencies, a 90-day planning deadline is a buying signal: the plan requires an
+  inventory most agencies do not currently have. If you <em>are</em> an agency, start the inventory
+  now rather than at day 80 — list every system that cannot take a current patch, with the reason, the
+  owner and what compensating control is in place. That list is the deliverable in every version of
+  this exercise.</div>
+
+  <div class="compliance"><b>Compliance impact</b>
+  <code>CSF 2.0 GV.OC / ID.AM</code> · <code>NIST SP 800-171 r2 3.4.1</code> (baseline configuration
+  and inventory) · For AI systems specifically, map to the <code>NIST AI RMF</code> and treat models,
+  agents and the tools they are permitted to call as inventoried assets with named owners.</div>
+</div>
+
+<!-- 7 -->
+<div class="item">
+  <span class="tag standard">Compliance</span>
+  <h3><span class="num">7.</span>CMMC Phase 2: suspended or not? The reporting conflicts — here is what holds either way</h3>
+
+  <p>Guidance published earlier in 2026 treats <b>November 10, 2026</b> as the start of Phase 2, when
+  third-party C3PAO assessments become mandatory for Level 2. More recent sources state that Phase II
+  requirements were suspended effective July 13, 2026 pending a review, with no replacement date, and
+  note that DFARS 204.7504 still names November 10, 2028 as the date the clause applies to every
+  contract involving CUI.</p>
+
+  <div class="limits"><b>Evidence strength and limits</b>
+  We could not confirm the suspension against an official DoD or Federal Register source, and we are
+  not going to assert it. Both readings appear in current industry guidance. <b>Verify against the DoD
+  CIO site or the Federal Register before you make a scheduling or budget decision</b>, and be
+  sceptical of any vendor — including us — who states the current status without a citation.</div>
+
+  <div class="takeaway"><b>Practical takeaway</b>
+  The conflict does not change what you should be doing. Phase 1 self-assessment expectations remain,
+  contracting officers are already including CMMC requirements in new solicitations, and
+  <b>NIST SP 800-171 and DFARS 252.204-7012 apply regardless of what Phase 2 does.</b> A supplier
+  waiting for the deadline to settle before starting is a supplier who will not have a current SPRS
+  score when a solicitation asks for one. The work — scoping CUI, writing the SSP, closing the POA&amp;M —
+  takes longer than the notice period in every version of this timeline.</div>
+
+  <div class="compliance"><b>Compliance impact</b>
+  <code>NIST SP 800-171 r2</code>, all families · <code>DFARS 252.204-7012</code> · SPRS score
+  currency. If your score is more than a year old or was self-assessed against an SSP you have not
+  updated since, that is the exposure — not the Phase 2 calendar.</div>
+
+  <div class="smallshop"><b>If you are a small supplier</b>
+  <p>One question decides most of your cost: does CUI actually need to live in your environment, or can
+  you scope it into a single enclave? Answering that before you buy anything is the difference between
+  a manageable assessment and a company-wide one. Most suppliers answer it after they have already
+  bought the tooling.</p></div>
+</div>
+
+<!-- 8 -->
+<div class="item">
+  <span class="tag statelocal">State &amp; local</span>
+  <h3><span class="num">8.</span>Cook County courts: one holiday weekend, more than a week of downtime</h3>
+
+  <p>A Thanksgiving Day ransomware attack on Cook County, Illinois took the county court's digital
+  records systems offline for more than a week, along with other county systems. Separately, ABC News
+  reports that state agencies facing increased attacks have in some cases lost grant funding that
+  supported web security.</p>
+
+  <div class="limits"><b>Evidence strength and limits</b>
+  The outage and its duration are publicly reported. Root cause, entry vector and whether a ransom was
+  paid are not established in the coverage we reviewed. The funding point is reported at the sector
+  level and should not be generalized to any particular agency's budget.</div>
+
+  <div class="takeaway"><b>Practical takeaway</b>
+  Holiday weekends remain the preferred window, for the obvious reason. Before the next one, confirm
+  three things: who is actually reachable, whether your backups have been restore-tested rather than
+  merely completed, and whether your recovery plan assumes access to a system that would itself be
+  down. Court records, benefits and permitting systems all share the trait that manual fallback is
+  theoretically possible and has never been rehearsed.</div>
+
+  <div class="compliance"><b>Compliance impact</b>
+  <code>NIST SP 800-171 r2 3.6.1</code> (incident handling), <code>3.8.9</code> (backup protection) ·
+  <code>CSF 2.0 RC.RP / RC.CO</code>. The recovery-communications piece is the one most plans omit:
+  who tells the public, through which channel, and with what approval — decided in advance, not during.</div>
+</div>
+
+<h2 class="sec">The AI attack surface — standing section</h2>
+
+<p>Two directions, tracked every issue.</p>
+
+<p><b>AI as attacker.</b> This week supplied the clearest public evidence yet that the patch-to-exploit
+window is collapsing: an autonomous framework executing hundreds of tasks against dozens of
+government targets within a day of a fix being published. Microsoft's own program data points the
+same way — MSRC has reported a roughly 1,600% rise in potential vulnerability submissions and more
+than 5,500 Critical or Important fixes across the first eleven months of 2026, attributing much of the
+increase to AI-assisted research. More findings, found faster, by both sides.</p>
+
+<p><b>AI as target.</b> Agencies are being told to adopt AI faster than governance for it exists —
+this week's presidential memo instructs agencies to use AI-enabled defenses, while NIST's updated AI
+Risk Management Framework is still in draft. If you are deploying agents, inventory them like systems:
+named owner, documented permitted tools and data, adversarial input testing, and an incident playbook.
+Retain model versions, prompts, tool calls, authorization decisions and human approvals — those are
+forensic evidence now, and nobody is logging them yet.</p>
+
+<div class="compliance"><b>Compliance impact</b>
+<code>NIST AI RMF</code> (draft successor to 1.0) · <code>CSF 2.0 GV.RR / ID.AM</code> ·
+<code>NIST SP 800-171 r2 3.3.1</code> (audit records) applied to agent activity. There is no
+certification here yet. There will be, and the organizations that inventoried their agents early will
+be the ones who can answer.</div>
+
+<h2 class="sec">Action list</h2>
+
+<ul class="actions">
+  <li>Rotate every credential potentially exposed through Azure API Management Classic tiers, and review downstream use before and after November 19.</li>
+  <li>Confirm the December IIS and .NET updates are deployed and rebooted on every internet-facing host, including vendor appliances.</li>
+  <li>Hunt for webshells and anomalous outbound connections from web servers; preserve IIS logs and web directories before remediation.</li>
+  <li>Verify Exchange emergency mitigation applied, and schedule the permanent update for when it ships.</li>
+  <li>Identify who patches each public-facing benefits, licensing or permitting portal, and on what cycle.</li>
+  <li>Write down your risk-based patch prioritization method — one page is enough, and the absence of one is a finding.</li>
+  <li>Start the unpatchable-legacy-system inventory: system, reason, owner, compensating control.</li>
+  <li>Check whether your SPRS score reflects your current SSP, independent of what CMMC Phase 2 does.</li>
+  <li>Restore-test a backup. Completion is not a test.</li>
+  <li>Add AI models and agents to asset inventory, logging and access review.</li>
+</ul>
+
+<div class="note"><b>Analytic note</b>
+Confirmed exploitation, vendor telemetry, severity ratings, emergency mitigations, press reporting and
+draft or final standards are identified separately throughout. Where sources conflict, we say so
+rather than choosing the most quotable number. <b>The absence of reported exploitation is not evidence
+that exploitation has not occurred.</b></div>
+
+<div class="signup" id="subscribe">
+  <h2>Get the GovReady Brief</h2>
+  <p>Published every week. Free. No sales call attached — if you want to talk to us, you will have to
+  say so.</p>
+  <form class="form-grid" onsubmit="return false;">
+    <div><label for="fn">Name</label><input id="fn" type="text" placeholder="Jane Okafor"></div>
+    <div><label for="em">Work email</label><input id="em" type="email" placeholder="jokafor@agency.gov"></div>
+    <div><label for="org">Organization</label><input id="org" type="text" placeholder="Department of ..."></div>
+    <div><label for="role">Role</label><input id="role" type="text" placeholder="IT Director"></div>
+    <div class="full"><label for="seg">Which best describes you?</label>
+      <select id="seg">
+        <option>State or local agency</option>
+        <option>Federal agency</option>
+        <option>Defense contractor or supplier</option>
+        <option>Other / just interested</option>
+      </select>
+    </div>
+    <div class="full"><button class="btn" type="submit">Subscribe</button></div>
+  </form>
+  <p class="consent">By subscribing you agree to receive the GovReady Brief by email. We do not sell
+  your address. Unsubscribe in one click from any issue.</p>
+  <span class="inert">Internal note for the partners: this form is a mock-up. Nothing is captured and
+  no list exists yet. Wiring it up — and the unsubscribe mechanism and postal address a commercial
+  email legally requires — is a build item, not a design item.</span>
+</div>
+
+<h2 class="sec">Primary and secondary sources</h2>
+<ol class="sources">
+  <li>TechCrunch. (2026, December 14). <i>A fresh wave of AI-led hacks hit dozens of U.S. government websites.</i> <a href="https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites">techcrunch.com</a></li>
+  <li>CyberScoop. (2026, December). <i>Microsoft December Patch Tuesday covers 1,329 vulnerabilities, including two under active exploitation.</i> <a href="https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/">cyberscoop.com</a></li>
+  <li>Computerworld. (2026, December). <i>December 2026 Patch Tuesday: 1,513 CVEs, 1 exploited, 1 on CISA's list.</i> <a href="https://www.computerworld.com/article/4260390/december-2026-patch-tuesday-1513-cves-1-exploited-1-on-cisas-list.html">computerworld.com</a></li>
+  <li>SecurityWeek. (2026, December). <i>Microsoft's December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day.</i> <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/">securityweek.com</a></li>
+  <li>BleepingComputer. (2026, December). <i>CISA orders feds to mitigate exploited Exchange flaw by Thursday.</i> <a href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/">bleepingcomputer.com</a></li>
+  <li>CISA. <i>Cybersecurity Directives</i> (BOD 26-04 and KEV catalog). <a href="https://www.cisa.gov/news-events/directives">cisa.gov</a></li>
+  <li>Federal News Network. (2026, December). <i>Trump directs agencies to take fast action on cyber gaps in response to AI threats.</i> <a href="https://federalnewsnetwork.com/cybersecurity/2026/12/trump-directs-agencies-to-take-fast-action-on-cyber-gaps-in-response-to-ai-threats/">federalnewsnetwork.com</a></li>
+  <li>CWB Chicago. (2026, December). <i>Ransomware attack on Cook County courts is part of nationwide surge.</i> <a href="https://cwbchicago.com/2026/12/ransomware-attack-on-cook-county-courts-is-part-of-nationwide-surge.html">cwbchicago.com</a></li>
+  <li>ABC News. <i>Cyberattacks are hitting state agencies. Many have lost grant funding for web security.</i> <a href="https://abcnews.com/Business/wireStory/cyberattacks-hitting-state-agencies-lost-grant-funding-web-138839196">abcnews.com</a></li>
+  <li>SANS Internet Storm Center. (2026, December). <i>Microsoft Patch Tuesday: December 2026.</i> <a href="https://isc.sans.edu/diary/33588">isc.sans.edu</a></li>
+  <li>Microsoft Security Response Center. <i>Security Update Guide</i> — authoritative for CVE-2026-142748, CVE-2026-139934, CVE-2026-145693. <a href="https://msrc.microsoft.com/update-guide">msrc.microsoft.com</a></li>
+  <li>CMMC Phase 2 status — conflicting industry guidance; verify against the DoD CIO site and the Federal Register before relying on either reading.</li>
+</ol>
+
+<div class="note" style="margin-top:22px"><b>Verification status of this sample</b>
+Every item above was drawn from current reporting on 2026-12-15 and is attributed to the outlet that
+carried it. <b>Links have not yet been opened and confirmed one by one, and the CVE details have not
+been checked against Microsoft's Security Update Guide or CISA's KEV catalog.</b> That verification
+pass is mandatory before any issue is published under the GSG name — in a document whose entire value
+is analytic rigor, a dead citation costs more than a missed week.</div>
+
+</div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-rev.png" alt="Greater Sum Group">
+    <p><b>GovReady Brief</b> — published by Greater Sum Group, LLC. Security and compliance
+    intelligence for public-sector IT teams and the contractors who serve them.</p>
+    <p>Nothing in this brief is legal advice or a compliance determination. Verify control mappings
+    against your own assessment scope.</p>
+    <p class="addr">Greater Sum Group, LLC · Atlanta, Georgia · greatersumgroup.com<br>
+    You are receiving this because you subscribed. Unsubscribe · Manage preferences<br>
+    <i>[Placeholder — a published issue must carry a working unsubscribe link and a physical postal
+    address.]</i></p>
+  </div>
+</footer>
+
+</body>
+</html>
