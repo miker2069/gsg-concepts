@@ -49,6 +49,13 @@ declare a state of emergency.</p>
 day a patch is published and the day an under-resourced public-sector team actually deploys it. That
 window used to be measured in weeks. An automated adversary just measured it in hours.</p>
 
+<p>The quieter item may outlast all of them. On December 2 the NSA told operators of national
+security systems to accelerate post-quantum migration immediately, citing disclosures from American
+AI companies affecting cryptography in current use &mdash; while declining to name the algorithm
+involved. No break of RSA has been made public, senior figures are publicly contradicting each other
+about what is affected, and the only sensible response is also the dullest one: find out what
+cryptography you are actually running.</p>
+
 <p>Underneath the incidents, the compliance picture moved too: a December Microsoft release so large
 that reputable outlets cannot agree on how many vulnerabilities it contained, an Exchange zero-day
 with no permanent fix, a White House memo putting a ninety-day clock on legacy systems, and
@@ -57,9 +64,9 @@ continuing confusion over whether CMMC Phase 2 is suspended.</p>
 <h2 class="sec">Three items most worth acting on</h2>
 
 <ol class="top3">
-  <li><b>Rotate your Azure API Management credentials.</b> Microsoft fixed the platform on November 19.
-  That did not invalidate anything exposed before then. If you have not rotated, you are still exposed,
-  and no patch report will tell you so.</li>
+  <li><b>Start a cryptographic inventory.</b> The NSA has told operators to accelerate post-quantum
+  migration without naming the affected algorithm. You cannot plan a migration &mdash; or evidence a
+  cryptographic control &mdash; over keys and certificates you have never enumerated.</li>
   <li><b>Confirm the December IIS and .NET update actually deployed</b> — not that the ticket closed.
   The same flaw was weaponized by an automated agent within a day of disclosure.</li>
   <li><b>Verify Exchange emergency mitigation is applied and holding.</b> There is still no permanent
@@ -151,33 +158,56 @@ continuing confusion over whether CMMC Phase 2 is suspended.</p>
 
 <!-- 3 -->
 <div class="item">
-  <span class="tag exploited">Exploited in the wild</span>
-  <h3><span class="num">3.</span>Azure API Management: the platform is fixed, your credentials are not</h3>
+  <span class="tag crypto">Cryptography</span><span class="tag ai">AI-enabled</span>
+  <h3><span class="num">3.</span>NSA tells operators to accelerate post-quantum migration &mdash; and will not say which algorithm moved</h3>
 
-  <p><b>CVE-2026-139934</b> affects Azure API Management Classic tiers. Microsoft remediated the
-  platform issue on November 19 and stated plainly that remediation does <em>not</em> invalidate
-  credentials that may have been exposed beforehand. Affected customers were notified through Azure
-  Service Health. CISA set a remediation deadline of December 7 for federal civilian agencies.</p>
+  <p>On December 2 the NSA published a seven-page advisory, reported as <b>Immediate Actions to Push
+  Toward Post-Quantum (PP-26-4956)</b>, telling operators of national security systems to immediately
+  accelerate their move to post-quantum cryptography and to build crypto-agility ahead of the CNSA 2.0
+  deadline. The stated trigger is disclosures from American AI companies affecting some cryptography
+  in current use. <b>The NSA did not name the affected algorithms.</b> A statement released the same
+  day, co-signed with other federal bodies, assessed that the advances "do not present an immediate
+  and widespread threat." For roots of trust the advisory points to RSA with 3,072-bit keys or the
+  P-384 curve, while still permitting RSA-2048 on legacy systems.</p>
 
   <div class="limits"><b>Evidence strength and limits</b>
-  Microsoft marks the issue as exploited and provided customer-specific exposure data, which makes
-  the exploitation assessment strong. Public detail is thin, so nobody outside Microsoft can measure
-  the victim count or reconstruct the full attack chain. The absence of a public victim list is not
-  evidence that there are none.</div>
+  This item is largely an <em>absence</em> of information, which is what makes it hard to report
+  responsibly. <b>No break of RSA has been made public.</b> Secondary coverage attributes to the New
+  York Times a December 7 report that the findings concern a mathematical attack on elliptic curve
+  cryptography &mdash; that is press reporting, not confirmation, and the NSA has not said it. Senior
+  figures contradict each other on the record: Cloudflare's Matthew Prince advises assuming RSA is
+  affected too, while former NSA cyber chief Rob Joyce says there is no break of RSA and that
+  elliptic-curve cryptography is "still solid." Both are credible; they cannot both be right.
+  Reported deadlines are inconsistent across outlets &mdash; January 1, 2027 for new equipment, 2030
+  for key establishment on high-impact systems, 2031 for digital signatures &mdash; variously
+  attributed to CNSA 2.0 and to Executive Order 14412. <b>Verify the advisory, its document number
+  and any date against the NSA's own publication before planning against it.</b> We have not.</div>
 
   <div class="takeaway"><b>Practical takeaway</b>
-  This is the item most likely to be quietly skipped, because the dashboard says resolved. Read the
-  Azure Service Health notice for your own tenant, identify affected APIM instances, and rotate
-  <em>everything</em> that could have been exposed: subscription keys, backend credentials,
-  certificates and tokens. Then review Key Vault, Entra, gateway and backend logs for use both before
-  and after November 19. Platform repair is not incident closure.</div>
+  Do not rip and replace anything this month; nobody outside a classified briefing knows enough to
+  justify it. Do start the one piece of work that is useful under every version of this story: a
+  <b>cryptographic inventory</b>. Where do your keys and certificates actually live, who issues them,
+  what algorithms and key sizes are in use, and when does each expire? In a Microsoft estate that
+  means certificate-based Entra app registrations and service principals, AD Certificate Services,
+  S/MIME, TLS on anything you publish, and any VPN or appliance with a hard-coded suite. Then ask the
+  question that matters more than the algorithm: <em>how long would it take you to change one?</em>
+  Crypto-agility is the actual ask in the advisory, and it is a design property, not a product.</div>
 
   <div class="compliance"><b>Compliance impact</b>
-  Authenticator management and credential protection — <code>NIST SP 800-171 r2 3.5.x</code>,
-  <code>3.13.x</code> · <code>CMMC L2 IA.L2-3.5.x</code> · <code>CSF 2.0 PR.AA</code>. A credential
-  you knew might be exposed and did not rotate is a finding that is difficult to argue with, because
-  the vendor documented the warning and the date. Purview Compliance Manager tracks key rotation and
-  secret-management improvement actions directly.</div>
+  Cryptographic protection &mdash; <code>NIST SP 800-171 r2 3.13.11</code> (FIPS-validated
+  cryptography) &middot; <code>CMMC L2 SC.L2-3.13.11</code> &middot; <code>CSF 2.0 PR.DS / ID.AM</code>
+  &middot; <code>CNSA 2.0</code> for national security systems &middot; federal PQC transition
+  milestones under <code>EO 14412</code>. The assessable artifact here is the inventory, not the
+  migration: you cannot evidence a cryptographic control over assets you have never enumerated, and
+  every published transition timeline starts by assuming you have that list. Most organizations do
+  not.</div>
+
+  <div class="smallshop"><b>If you are short-staffed</b>
+  <p>Ignore the quantum headlines entirely for now and spend one afternoon building a single
+  spreadsheet: every certificate you own, what it protects, who issued it, its key size, and its
+  expiry date. That list is worth having this week regardless of what the NSA eventually discloses
+  &mdash; it is the same list that prevents an outage when a certificate quietly expires, and it is
+  the first thing anyone will ask you for when the migration guidance firms up.</p></div>
 </div>
 
 <!-- 4 -->
@@ -356,6 +386,13 @@ same way — MSRC has reported a roughly 1,600% rise in potential vulnerability 
 than 5,500 Critical or Important fixes across the first eleven months of 2026, attributing much of the
 increase to AI-assisted research. More findings, found faster, by both sides.</p>
 
+<p><b>AI as cryptanalyst.</b> The NSA's December 2 advisory is the first time an agency has moved
+public cryptographic guidance and pointed at AI-company disclosures as the reason. Whatever was
+actually found, the structural point stands: capability that used to require a nation-state
+laboratory now shows up in commercial research, and defenders learn about it through an advisory that
+cannot say what it concerns. Crypto-agility &mdash; the ability to change an algorithm without a
+rebuild &mdash; stops being an architectural nicety the moment that becomes normal.</p>
+
 <p><b>AI as target.</b> Agencies are being told to adopt AI faster than governance for it exists —
 this week's presidential memo instructs agencies to use AI-enabled defenses, while NIST's updated AI
 Risk Management Framework is still in draft. If you are deploying agents, inventory them like systems:
@@ -372,7 +409,7 @@ be the ones who can answer.</div>
 <h2 class="sec">Action list</h2>
 
 <ul class="actions">
-  <li>Rotate every credential potentially exposed through Azure API Management Classic tiers, and review downstream use before and after November 19.</li>
+  <li>Build a cryptographic inventory: certificates, keys, algorithms, key sizes, issuers and expiry dates &mdash; then measure how long it takes you to change one.</li>
   <li>Confirm the December IIS and .NET updates are deployed and rebooted on every internet-facing host, including vendor appliances.</li>
   <li>Hunt for webshells and anomalous outbound connections from web servers; preserve IIS logs and web directories before remediation.</li>
   <li>Verify Exchange emergency mitigation applied, and schedule the permanent update for when it ships.</li>
@@ -428,7 +465,11 @@ that exploitation has not occurred.</b></div>
   <li>CWB Chicago. (2026, December). <i>Ransomware attack on Cook County courts is part of nationwide surge.</i> <a href="https://cwbchicago.com/2026/12/ransomware-attack-on-cook-county-courts-is-part-of-nationwide-surge.html">cwbchicago.com</a></li>
   <li>ABC News. <i>Cyberattacks are hitting state agencies. Many have lost grant funding for web security.</i> <a href="https://abcnews.com/Business/wireStory/cyberattacks-hitting-state-agencies-lost-grant-funding-web-138839196">abcnews.com</a></li>
   <li>SANS Internet Storm Center. (2026, December). <i>Microsoft Patch Tuesday: December 2026.</i> <a href="https://isc.sans.edu/diary/33588">isc.sans.edu</a></li>
-  <li>Microsoft Security Response Center. <i>Security Update Guide</i> — authoritative for CVE-2026-142748, CVE-2026-139934, CVE-2026-145693. <a href="https://msrc.microsoft.com/update-guide">msrc.microsoft.com</a></li>
+  <li>CyberScoop. (2026, December). <i>NSA urges faster move to quantum-resistant encryption.</i> <a href="https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/">cyberscoop.com</a></li>
+  <li>Technology.org. (2026, December 3). <i>NSA urges faster post-quantum shift after AI finds.</i> <a href="https://www.technology.org/2026/12/03/nsa-ai-discoveries-encryption-threat-post-quantum-cisa-joint-statement/">technology.org</a></li>
+  <li>SOCRadar. (2026, December). <i>NSA post-quantum cryptography warning: is RSA still safe?</i> <a href="https://socradar.io/blog/nsa-post-quantum-cryptography-warning-ai-discoveries/">socradar.io</a></li>
+  <li>NSA. <i>Immediate Actions to Push Toward Post-Quantum</i> and CNSA 2.0 guidance &mdash; authoritative; verify the advisory, its document number and all dates here. <a href="https://www.nsa.gov/">nsa.gov</a></li>
+  <li>Microsoft Security Response Center. <i>Security Update Guide</i> — authoritative for CVE-2026-142748 and CVE-2026-145693. <a href="https://msrc.microsoft.com/update-guide">msrc.microsoft.com</a></li>
   <li>CMMC Phase 2 status — conflicting industry guidance; verify against the DoD CIO site and the Federal Register before relying on either reading.</li>
 </ol>
 

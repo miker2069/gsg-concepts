@@ -86,6 +86,7 @@ h2.sec:first-of-type{margin-top:0}
 .tag.ai{background:var(--navy);color:#fff}
 .tag.standard{background:var(--gold-tint);color:var(--gold-dk);border:1px solid #e3d7b8}
 .tag.statelocal{background:#1f4e87;color:#fff}
+.tag.crypto{background:#4a2d6b;color:#fff}
 
 .limits{background:var(--bg-warm);border-left:3px solid var(--line);
   padding:14px 18px;margin:16px 0;font-size:.95rem}
